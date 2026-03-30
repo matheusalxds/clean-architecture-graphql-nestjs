@@ -1,12 +1,12 @@
-import { Inject } from '@nestjs/common';
+import { TodoRepository } from '@/domain/contracts/repos';
+import { GetAllTodosUseCase } from '@/domain/contracts/use-cases/todo';
 
-import { ITodoRepo, TODO_REPO } from '@/domain/contracts/repos';
-import { IGetAllTodos } from '@/domain/contracts/use-cases/todo';
+export class GetAllUC extends GetAllTodosUseCase {
+  constructor(private readonly repo: TodoRepository) {
+    super();
+  }
 
-export class GetAllUC implements IGetAllTodos {
-  constructor(@Inject(TODO_REPO) private readonly repo: ITodoRepo) {}
-
-  async getAll(): Promise<IGetAllTodos.Output> {
+  async getAll(): Promise<GetAllTodosUseCase.Output> {
     return this.repo.getAll();
   }
 }

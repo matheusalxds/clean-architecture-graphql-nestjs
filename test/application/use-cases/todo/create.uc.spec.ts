@@ -2,29 +2,35 @@ import { Test } from '@nestjs/testing';
 import { mock, MockProxy } from 'jest-mock-extended';
 
 import { CreateUC } from '@/application/use-cases/todo';
-import { ITodoRepo, TODO_REPO } from '@/domain/contracts/repos';
-import { CREATE_TODO, ICreate } from '@/domain/contracts/use-cases/todo';
+import { TodoRepository } from '@/domain/contracts/repos';
+import { CreateTodoUseCase } from '@/domain/contracts/use-cases/todo';
 import { CreateTodoInput } from '@/infra/entities/inputs';
 import { mockTodo } from '@/test/domain/entities';
 import { throwError } from '@/test/utils';
-import { useClass, useValue } from '@/utils';
 
 const mockTodoInput = (): CreateTodoInput => ({
   text: 'any_text',
 });
 
-describe('PartnerRepository', () => {
-  let mockTodoRepo: MockProxy<ITodoRepo>;
-  let createTodoUC: ICreate;
+describe('CreateUC', () => {
+  let mockTodoRepo: MockProxy<TodoRepository>;
+  let createTodoUC: CreateTodoUseCase;
 
   beforeAll(async () => {
     mockTodoRepo = mock();
 
     const app = await Test.createTestingModule({
-      providers: [useClass(CREATE_TODO, CreateUC), useValue(TODO_REPO, mockTodoRepo)],
+      providers: [
+        { provide: TodoRepository, useValue: mockTodoRepo },
+        {
+          provide: CreateTodoUseCase,
+          useFactory: (repo: TodoRepository) => new CreateUC(repo),
+          inject: [TodoRepository],
+        },
+      ],
     }).compile();
 
-    createTodoUC = app.get(CREATE_TODO);
+    createTodoUC = app.get(CreateTodoUseCase);
   });
 
   describe('create()', () => {
