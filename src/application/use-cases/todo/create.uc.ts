@@ -1,12 +1,12 @@
-import { Inject } from '@nestjs/common';
+import { TodoRepository } from '@/domain/contracts/repos';
+import { CreateTodoUseCase } from '@/domain/contracts/use-cases/todo';
 
-import { ITodoRepo, TODO_REPO } from '@/domain/contracts/repos';
-import { ICreate } from '@/domain/contracts/use-cases/todo';
+export class CreateUC extends CreateTodoUseCase {
+  constructor(private readonly repo: TodoRepository) {
+    super();
+  }
 
-export class CreateUC implements ICreate {
-  constructor(@Inject(TODO_REPO) private readonly repo: ITodoRepo) {}
-
-  async create(params: ICreate.Input): Promise<ICreate.Output> {
+  async create(params: CreateTodoUseCase.Input): Promise<CreateTodoUseCase.Output> {
     return this.repo.create(params);
   }
 }

@@ -1,13 +1,24 @@
 import { Module } from '@nestjs/common';
 
-import { GetAllUC, CreateUC } from '@/application/use-cases/todo';
-import { GET_ALL_TODOS, CREATE_TODO } from '@/domain/contracts/use-cases/todo';
+import { CreateUC, GetAllUC } from '@/application/use-cases/todo';
+import { TodoRepository } from '@/domain/contracts/repos';
+import { CreateTodoUseCase, GetAllTodosUseCase } from '@/domain/contracts/use-cases/todo';
 import { ReposModule } from '@/infra/repos';
-import { useClass } from '@/utils';
 
 @Module({
   imports: [ReposModule],
-  providers: [useClass(GET_ALL_TODOS, GetAllUC), useClass(CREATE_TODO, CreateUC)],
-  exports: [GET_ALL_TODOS, CREATE_TODO],
+  providers: [
+    {
+      provide: GetAllTodosUseCase,
+      useFactory: (repo: TodoRepository) => new GetAllUC(repo),
+      inject: [TodoRepository],
+    },
+    {
+      provide: CreateTodoUseCase,
+      useFactory: (repo: TodoRepository) => new CreateUC(repo),
+      inject: [TodoRepository],
+    },
+  ],
+  exports: [GetAllTodosUseCase, CreateTodoUseCase],
 })
 export class UseCasesModule {}

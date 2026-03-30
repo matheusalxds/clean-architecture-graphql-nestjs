@@ -1,11 +1,9 @@
 import { ITodo } from '@/domain/entities';
 
-export const GET_ALL_TODOS = Symbol('GetAllTodosUC');
-
-export interface IGetAllTodos {
-  getAll: () => Promise<ITodo[]>;
+export abstract class GetAllTodosUseCase {
+  abstract getAll(): Promise<GetAllTodosUseCase.Output>;
 }
 
-export namespace IGetAllTodos {
+export namespace GetAllTodosUseCase {
   export type Output = ITodo[];
 }

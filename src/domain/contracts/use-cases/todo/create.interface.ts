@@ -1,12 +1,10 @@
 import { ITodo } from '@/domain/entities';
 
-export const CREATE_TODO = Symbol('CreateUC');
-
-export interface ICreate {
-  create: (params: ICreate.Input) => Promise<ICreate.Output>;
+export abstract class CreateTodoUseCase {
+  abstract create(params: CreateTodoUseCase.Input): Promise<CreateTodoUseCase.Output>;
 }
 
-export namespace ICreate {
+export namespace CreateTodoUseCase {
   export type Input = Pick<ITodo, 'text'>;
   export type Output = ITodo;
 }

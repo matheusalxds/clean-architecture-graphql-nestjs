@@ -1,6 +1,6 @@
 import { Repository } from 'typeorm';
 
-import { ITodoRepo } from '@/domain/contracts/repos';
+import { TodoRepository } from '@/domain/contracts/repos';
 import { TodoStatus } from '@/domain/entities';
 import { TodoSchema, UserSchema } from '@/infra/entities';
 import { CreateTodoInput } from '@/infra/entities/inputs';
@@ -11,9 +11,9 @@ const mockTodo = (): CreateTodoInput => ({
   text: 'any_text',
 });
 
-describe('PartnerRepository', () => {
+describe('TodoRepo', () => {
   let repository: Repository<TodoSchema>;
-  let repo: ITodoRepo;
+  let repo: TodoRepository;
 
   beforeAll(async () => {
     await PgTestHelper.connect([TodoSchema, UserSchema]);
